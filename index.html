@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gerçek Maliyet & Bütçe Hesaplayıcı</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #1e1e2e;
+        color: #cdd6f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .container {
+        background-color: #313244;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 450px;
+      }
+      h2 {
+        text-align: center;
+        margin-top: 0;
+        color: #a6e3a1;
+      }
+      label {
+        display: block;
+        margin-top: 15px;
+        font-size: 0.9em;
+      }
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 6px;
+        background-color: #45475a;
+        color: #fff;
+        box-sizing: border-box;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 25px;
+        background-color: #a6e3a1;
+        color: #11111b;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      button:hover {
+        background-color: #94e2d5;
+      }
+      #result {
+        margin-top: 25px;
+        padding: 15px;
+        background-color: #181825;
+        border-radius: 8px;
+        display: none;
+        line-height: 1.6;
+      }
+      .highlight {
+        color: #f38ba8;
+        font-weight: bold;
+        font-size: 1.1em;
+      }
+      .warning {
+        color: #fab387;
+        font-weight: bold;
+      }
+      .danger {
+        color: #f38ba8;
+        font-weight: bold;
+        animation: pulse 1.5s infinite;
+      }
+      .info-text {
+        font-size: 0.8em;
+        color: #a6adc8;
+        margin-top: 3px;
+        display: block;
+      }
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Gerçek Maliyet Hesaplayıcı</h2>
+
+      <label for="salary">Aylık Net Maaşınız (TL):</label>
+      <input type="number" id="salary" placeholder="Örn: 40000" />
+
+      <label for="fixedExpenses">Aylık Sabit Giderleriniz (TL):</label>
+      <span class="info-text"
+        >Kira, faturalar, krediler, mutfak masrafı vb.</span
+      >
+      <input type="number" id="fixedExpenses" placeholder="Örn: 20000" />
+
+      <label for="currentMoney">Şu Anki Serbest Nakitiniz (TL):</label>
+      <input type="number" id="currentMoney" placeholder="Örn: 8000" />
+
+      <label for="daysLeft">Maaşa Kalan Gün Sayısı:</label>
+      <input type="number" id="daysLeft" placeholder="Örn: 10" />
+
+      <label for="itemPrice">Alınacak Ürünün Fiyatı (TL):</label>
+      <input type="number" id="itemPrice" placeholder="Örn: 5000" />
+
+      <button onclick="calculate()">Maliyeti Yüzüme Vur</button>
+
+      <div id="result"></div>
+    </div>
+
+    <script>
+      function calculate() {
+        const salary = parseFloat(document.getElementById("salary").value);
+        const fixedExpenses = parseFloat(
+          document.getElementById("fixedExpenses").value,
+        );
+        const currentMoney = parseFloat(
+          document.getElementById("currentMoney").value,
+        );
+        const daysLeft = parseInt(document.getElementById("daysLeft").value);
+        const itemPrice = parseFloat(
+          document.getElementById("itemPrice").value,
+        );
+
+        if (
+          isNaN(salary) ||
+          isNaN(fixedExpenses) ||
+          isNaN(currentMoney) ||
+          isNaN(daysLeft) ||
+          isNaN(itemPrice)
+        ) {
+          alert("Lütfen tüm alanları eksiksiz ve rakamlarla doldurun.");
+          return;
+        }
+
+        // 1. Kullanılabilir net bütçe kontrolü
+        const disposableIncome = salary - fixedExpenses;
+        if (disposableIncome <= 0) {
+          alert(
+            "Sabit giderleriniz maaşınıza eşit veya daha fazla. Bu şartlarda hesaplama yapılamaz.",
+          );
+          return;
+        }
+
+        // 2. Zaman maliyeti hesabı
+        const dailyDisposableWage = disposableIncome / 30;
+        const lifeCostDays = (itemPrice / dailyDisposableWage).toFixed(1);
+
+        // 3. Mevcut günlük bütçe
+        const dailyBudget = (currentMoney / daysLeft).toFixed(2);
+
+        // 4. Ürünü aldıktan sonra kalan bütçe hesabı
+        const moneyLeftAfterPurchase = currentMoney - itemPrice;
+        const dailyBudgetAfterPurchase = (
+          moneyLeftAfterPurchase / daysLeft
+        ).toFixed(2);
+
+        // Sonuç metnini hazırlama
+        const resultDiv = document.getElementById("result");
+        resultDiv.style.display = "block";
+
+        let budgetText = "";
+
+        // Kullanıcının parası yetiyor mu yoksa eksiye mi düşüyor kontrolü
+        if (moneyLeftAfterPurchase > 0) {
+          budgetText = `Eğer bu ürünü <strong>bugün alırsan</strong>, maaş gününe kadar günlük bütçen <span class="warning">${dailyBudgetAfterPurchase} TL</span> değerine düşecek.`;
+        } else if (moneyLeftAfterPurchase === 0) {
+          budgetText = `Eğer bu ürünü <strong>bugün alırsan</strong>, cebinde hiç para kalmayacak! Kalan ${daysLeft} günü <span class="danger">0 TL</span> ile geçirmek zorundasın.`;
+        } else {
+          budgetText = `DUR! Bu ürünü almak için mevcut nakitin yetersiz. Eğer borçlanarak alırsan, maaş gününe kadar günlük bütçen <span class="danger">${dailyBudgetAfterPurchase} TL</span> olacak (Eksidesin!).`;
+        }
+
+        resultDiv.innerHTML = `
+                Şu an maaş gününe kadar günlük harcayabileceğin bütçe: <span class="highlight">${dailyBudget} TL</span><br><br>
+                Zorunlu giderler çıktıktan sonra, bu ürünü alabilmek için hayatından <span class="highlight">${lifeCostDays} gün</span> boyunca sadece bu ürün için çalışman gerekiyor.<br><br>
+                <hr style="border: 0; border-top: 1px dashed #45475a; margin: 15px 0;">
+                ${budgetText}
+            `;
+      }
+    </script>
+  </body>
+</html>
