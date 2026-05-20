@@ -3,472 +3,101 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ömür Endeks</title>
+    <title>Zaman & Bütçe Hesaplayıcı</title>
     <style>
-      /* Genel Ayarlar ve Tema */
-      :root {
-        --bg-color: #1e1e2e;
-        --card-bg: #313244;
-        --text-main: #cdd6f4;
-        --text-muted: #a6adc8;
-        --accent-green: #a6e3a1;
-        --accent-blue: #89b4fa;
-        --accent-red: #f38ba8;
-        --accent-yellow: #f9e2af;
-        --accent-orange: #fab387;
-      }
-
       body {
         font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        background-color: var(--bg-color);
-        color: var(--text-main);
-        margin: 0;
-        padding: 30px 20px;
-        box-sizing: border-box;
+        background-color: #1e1e2e;
+        color: #cdd6f4;
         display: flex;
         justify-content: center;
-        min-height: 100vh;
-      }
-
-      /* Grid Dashboard Yapısı */
-      .dashboard {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 20px;
-        width: 100%;
-        max-width: 1100px;
-        align-content: start;
-      }
-
-      /* Kart Tasarımı */
-      .card {
-        background-color: var(--card-bg);
-        padding: 25px;
-        border-radius: 16px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-        display: flex;
-        flex-direction: column;
-        transition: transform 0.2s ease;
-      }
-
-      .card:hover {
-        transform: translateY(-2px);
-      }
-
-      .full-width {
-        grid-column: 1 / -1;
-      }
-
-      /* Başlıklar */
-      header {
-        text-align: center;
-        margin-bottom: 10px;
-      }
-
-      h1 {
-        color: var(--accent-green);
-        font-size: 2.5em;
-        margin: 0;
-        letter-spacing: 1px;
-      }
-
-      h1 span {
-        color: var(--accent-red);
-        font-size: 0.4em;
-        vertical-align: super;
-        background: rgba(0, 0, 0, 0.2);
-        padding: 4px 8px;
-        border-radius: 6px;
-      }
-
-      .card-title {
-        font-size: 1.2em;
-        color: var(--accent-blue);
-        margin-top: 0;
-        margin-bottom: 20px;
-        border-bottom: 2px solid rgba(255, 255, 255, 0.05);
-        padding-bottom: 10px;
-        display: flex;
         align-items: center;
-        gap: 8px;
+        height: 100vh;
+        margin: 0;
       }
-
-      /* Form Elemanları */
-      label {
-        font-size: 0.9em;
-        font-weight: 600;
-        margin-top: 15px;
-        display: block;
+      .container {
+        background-color: #313244;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+        width: 100%;
+        max-width: 400px;
       }
-
-      label:first-of-type {
+      h2 {
+        text-align: center;
         margin-top: 0;
+        color: #89b4fa;
       }
-
+      label {
+        display: block;
+        margin-top: 15px;
+        font-size: 0.9em;
+      }
       input {
         width: 100%;
-        padding: 12px;
-        margin-top: 8px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: 8px;
+        padding: 10px;
+        margin-top: 5px;
+        border: none;
+        border-radius: 6px;
         background-color: #45475a;
         color: #fff;
         box-sizing: border-box;
-        font-size: 1em;
-        transition: border-color 0.3s;
       }
-
-      input:focus {
-        outline: none;
-        border-color: var(--accent-blue);
-      }
-
-      .info-text {
-        font-size: 0.8em;
-        color: var(--text-muted);
-        margin-top: 4px;
-        display: block;
-      }
-
-      /* Butonlar */
-      .btn-main {
+      button {
         width: 100%;
-        padding: 18px;
-        background-color: var(--accent-green);
-        color: #11111b;
-        border: none;
-        border-radius: 12px;
-        font-weight: bold;
-        font-size: 1.2em;
-        cursor: pointer;
-        transition:
-          background 0.3s,
-          transform 0.1s;
-        box-shadow: 0 4px 15px rgba(166, 227, 161, 0.2);
-      }
-
-      .btn-main:hover {
-        background-color: #94e2d5;
-      }
-      .btn-main:active {
-        transform: scale(0.98);
-      }
-
-      .flex-row {
-        display: flex;
-        gap: 10px;
-        margin-top: 15px;
-      }
-
-      .btn-income,
-      .btn-expense {
-        border: none;
-        border-radius: 8px;
         padding: 12px;
-        cursor: pointer;
-        flex: 1;
-        font-weight: bold;
+        margin-top: 25px;
+        background-color: #89b4fa;
         color: #11111b;
-        transition: opacity 0.3s;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
       }
-
-      .btn-income {
-        background-color: var(--accent-blue);
+      button:hover {
+        background-color: #b4befe;
       }
-      .btn-expense {
-        background-color: var(--accent-red);
-      }
-
-      .btn-income:hover,
-      .btn-expense:hover {
-        opacity: 0.8;
-      }
-
-      /* Sonuç ve Kavram Kartları */
-      #result-card {
+      #result {
+        margin-top: 25px;
+        padding: 15px;
+        background-color: #181825;
+        border-radius: 8px;
         display: none;
-        background: linear-gradient(145deg, #181825, #1e1e2e);
-        border: 1px solid rgba(166, 227, 161, 0.2);
-        font-size: 1.1em;
-        line-height: 1.8;
-        text-align: center;
+        line-height: 1.6;
       }
-
-      #term-card {
-        background-color: #2b2c3d;
-        border-left: 5px solid var(--accent-yellow);
-      }
-
-      .term-title {
-        color: var(--accent-yellow);
-        font-weight: bold;
-        margin-bottom: 8px;
-        display: block;
-        font-size: 1.2em;
-      }
-
-      /* Renklendirmeler */
       .highlight {
-        color: var(--accent-red);
+        color: #f38ba8;
         font-weight: bold;
-        font-size: 1.2em;
-      }
-      .success {
-        color: var(--accent-green);
-        font-weight: bold;
-        font-size: 1.2em;
-      }
-      .warning {
-        color: var(--accent-orange);
-        font-weight: bold;
-      }
-      .danger {
-        color: var(--accent-red);
-        font-weight: bold;
-      }
-
-      hr.divider {
-        border: 0;
-        border-top: 1px dashed #45475a;
-        margin: 20px 0;
-        width: 100%;
-      }
-
-      /* Responsive Ayarlar */
-      @media (max-width: 768px) {
-        .dashboard {
-          grid-template-columns: 1fr;
-        }
-        body {
-          padding: 15px;
-        }
+        font-size: 1.1em;
       }
     </style>
   </head>
-  <body onload="initApp()">
-    <div class="dashboard">
-      <!-- Başlık Alanı -->
-      <header class="full-width">
-        <h1>Ömür Endeks <span>v1.0</span></h1>
-      </header>
+  <body>
+    <div class="container">
+      <h2>Zaman & Bütçe Hesaplayıcı</h2>
 
-      <!-- Kart 1: Temel Veriler -->
-      <div class="card">
-        <h3 class="card-title">💼 Temel Finansal Veriler</h3>
+      <label for="salary">Aylık Maaşınız (TL):</label>
+      <input type="number" id="salary" placeholder="Örn: 30000" />
 
-        <label for="salary">Aylık Net Maaşınız (TL):</label>
-        <input
-          type="number"
-          id="salary"
-          placeholder="Örn: 40000"
-          onchange="saveData()"
-        />
+      <label for="currentMoney">Şu Anki Nakit / Birikiminiz (TL):</label>
+      <input type="number" id="currentMoney" placeholder="Örn: 5000" />
 
-        <label for="fixedExpenses">Aylık Sabit Giderleriniz (TL):</label>
-        <span class="info-text">Kira, faturalar, krediler vb.</span>
-        <input
-          type="number"
-          id="fixedExpenses"
-          placeholder="Örn: 20000"
-          onchange="saveData()"
-        />
-      </div>
+      <label for="daysLeft">Maaşa Kalan Gün Sayısı:</label>
+      <input type="number" id="daysLeft" placeholder="Örn: 12" />
 
-      <!-- Kart 2: Güncel Durum ve Hedef -->
-      <div class="card">
-        <h3 class="card-title">🎯 Güncel Durum & Hedef</h3>
+      <label for="itemPrice">Alınacak Ürünün Fiyatı (TL):</label>
+      <input type="number" id="itemPrice" placeholder="Örn: 15000" />
 
-        <label for="currentMoney">Şu Anki Serbest Nakitiniz (TL):</label>
-        <input
-          type="number"
-          id="currentMoney"
-          placeholder="Örn: 8000"
-          onchange="saveData()"
-        />
+      <button onclick="calculate()">Hesapla</button>
 
-        <label for="daysLeft">Maaşa Kalan Gün Sayısı:</label>
-        <span class="info-text"
-          >İlk girişten sonra her gün otomatik düşer.</span
-        >
-        <input
-          type="number"
-          id="daysLeft"
-          placeholder="Örn: 10"
-          onchange="saveData()"
-        />
-
-        <label for="itemPrice">Alınacak Ürünün Fiyatı (TL):</label>
-        <input
-          type="number"
-          id="itemPrice"
-          placeholder="Örn: 5000"
-          onchange="saveData()"
-        />
-      </div>
-
-      <!-- Kart 3: Sürpriz Gelişmeler -->
-      <div class="card">
-        <h3 class="card-title">⚡ Sürpriz Gelişmeler</h3>
-        <span class="info-text"
-          >Beklenmedik bir harcama veya gökten düşen bir para mı oldu?</span
-        >
-
-        <input
-          type="number"
-          id="irregularAmount"
-          placeholder="Miktar girin (TL)"
-          style="margin-top: 15px"
-        />
-
-        <div class="flex-row">
-          <button class="btn-income" onclick="adjustMoney('income')">
-            + Gelir Ekle
-          </button>
-          <button class="btn-expense" onclick="adjustMoney('expense')">
-            - Gider Yaz
-          </button>
-        </div>
-      </div>
-
-      <!-- Hesapla Butonu (Tam Genişlik) -->
-      <div class="full-width">
-        <button class="btn-main" onclick="calculate()">
-          Maliyeti Yüzüme Vur
-        </button>
-      </div>
-
-      <!-- Kart 4: Sonuç Ekranı (Tam Genişlik) -->
-      <div id="result-card" class="card full-width">
-        <div id="result-content"></div>
-      </div>
-
-      <!-- Kart 5: Günün Kavramı (Tam Genişlik) -->
-      <div id="term-card" class="card full-width">
-        <span class="term-title" id="termTitle">Günün Kavramı</span>
-        <span
-          id="termDesc"
-          style="color: var(--text-main); font-size: 0.95em; line-height: 1.5"
-        ></span>
-      </div>
+      <div id="result"></div>
     </div>
 
     <script>
-      // --- GÜNÜN FİNANSAL KAVRAMI ---
-      const terms = [
-        {
-          title: "Fırsat Maliyeti",
-          desc: "Bir seçimi yaptığında vazgeçmek zorunda kaldığın en iyi ikinci seçeneğin değeridir. O ayakkabıyı alarak, aslında harika bir hafta sonu tatilinden vazgeçmiş olabilirsin.",
-        },
-        {
-          title: "Likit Varlık",
-          desc: "Değer kaybetmeden anında nakde çevirebileceğin varlıklar. Cebindeki veya vadesiz hesabındaki para en likit varlığındır. Kriz anlarında hayat kurtarır.",
-        },
-        {
-          title: "Enflasyon Erozyonu",
-          desc: "Paranın yastık altında veya bankada boşta dururken zamanla satın alma gücünü kaybetmesi durumu. Paran erimiyormuş gibi görünür ama marketteki sepetin küçülür.",
-        },
-        {
-          title: "Aktif vs. Pasif Gelir",
-          desc: "Aktif gelir zamanını satarak (maaş) kazandığındır. Pasif gelir ise sen uyurken de sana para kazandıran sistemlerdir. Amacımız aktif geliri verimli kullanıp pasif gelire zemin hazırlamak.",
-        },
-        {
-          title: "Acil Durum Fonu",
-          desc: "Maaşın kesilirse veya büyük bir kaza çıkarsa seni en az 3 ile 6 ay arası hayatta tutacak, dokunulmaz likit paraktır. Finansal huzurun ilk adımıdır.",
-        },
-      ];
-
-      // --- UYGULAMA BAŞLATMA ---
-      function initApp() {
-        const randomTerm = terms[Math.floor(Math.random() * terms.length)];
-        document.getElementById("termTitle").innerText =
-          `💡 Günün Kavramı: ${randomTerm.title}`;
-        document.getElementById("termDesc").innerText = randomTerm.desc;
-
-        const savedData = localStorage.getItem("omurEndeksData");
-        if (savedData) {
-          const data = JSON.parse(savedData);
-          document.getElementById("salary").value = data.salary || "";
-          document.getElementById("fixedExpenses").value =
-            data.fixedExpenses || "";
-          document.getElementById("currentMoney").value =
-            data.currentMoney || "";
-          document.getElementById("itemPrice").value = data.itemPrice || "";
-
-          if (data.targetDate) {
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
-            const target = new Date(data.targetDate);
-            const diffTime = target - today;
-            let daysLeftCalculated = Math.ceil(
-              diffTime / (1000 * 60 * 60 * 24),
-            );
-            if (daysLeftCalculated < 0) daysLeftCalculated = 0;
-            document.getElementById("daysLeft").value = daysLeftCalculated;
-          }
-        }
-      }
-
-      // --- VERİLERİ KAYDETME ---
-      function saveData() {
-        const salary = document.getElementById("salary").value;
-        const fixedExpenses = document.getElementById("fixedExpenses").value;
-        const currentMoney = document.getElementById("currentMoney").value;
-        const daysLeft = parseInt(document.getElementById("daysLeft").value);
-        const itemPrice = document.getElementById("itemPrice").value;
-
-        let targetDate = null;
-        if (!isNaN(daysLeft)) {
-          const today = new Date();
-          today.setHours(0, 0, 0, 0);
-          today.setDate(today.getDate() + daysLeft);
-          targetDate = today.getTime();
-        }
-
-        const dataToSave = {
-          salary: salary,
-          fixedExpenses: fixedExpenses,
-          currentMoney: currentMoney,
-          itemPrice: itemPrice,
-          targetDate: targetDate,
-        };
-        localStorage.setItem("omurEndeksData", JSON.stringify(dataToSave));
-      }
-
-      // --- GELİR / GİDER DÜZENLEYİCİ ---
-      function adjustMoney(type) {
-        const amountInput = document.getElementById("irregularAmount");
-        const currentMoneyInput = document.getElementById("currentMoney");
-        const amount = parseFloat(amountInput.value);
-        let currentMoney = parseFloat(currentMoneyInput.value) || 0;
-
-        if (isNaN(amount) || amount <= 0) {
-          alert("Lütfen geçerli bir miktar girin.");
-          return;
-        }
-
-        if (type === "income") {
-          currentMoney += amount;
-        } else if (type === "expense") {
-          currentMoney -= amount;
-        }
-
-        currentMoneyInput.value = currentMoney;
-        amountInput.value = "";
-        saveData();
-
-        if (document.getElementById("result-card").style.display === "block") {
-          calculate();
-        }
-      }
-
-      // --- ANA HESAPLAMA MOTORU ---
       function calculate() {
-        saveData();
-
+        // Kullanıcının girdiği verileri alıyoruz
         const salary = parseFloat(document.getElementById("salary").value);
-        const fixedExpenses = parseFloat(
-          document.getElementById("fixedExpenses").value,
-        );
         const currentMoney = parseFloat(
           document.getElementById("currentMoney").value,
         );
@@ -477,59 +106,33 @@
           document.getElementById("itemPrice").value,
         );
 
+        // Boş veya geçersiz bir giriş var mı kontrol ediyoruz
         if (
           isNaN(salary) ||
-          isNaN(fixedExpenses) ||
           isNaN(currentMoney) ||
           isNaN(daysLeft) ||
           isNaN(itemPrice)
         ) {
-          alert("Lütfen tüm kartlardaki verileri eksiksiz doldurun.");
+          alert("Lütfen tüm alanları geçerli bir sayıyla doldurun.");
           return;
         }
 
-        const disposableIncome = salary - fixedExpenses;
-        if (disposableIncome <= 0) {
-          alert(
-            "Sabit giderleriniz maaşınıza eşit veya fazla. Ömür bedeli hesaplanamıyor.",
-          );
-          return;
-        }
+        // 1. Günlük bütçe hesaplaması (Mevcut para / Kalan gün)
+        const dailyBudget = (currentMoney / daysLeft).toFixed(2);
 
-        const dailyDisposableWage = disposableIncome / 30;
-        const lifeCostDays = (itemPrice / dailyDisposableWage).toFixed(1);
-        let dailyBudget =
-          daysLeft > 0 ? (currentMoney / daysLeft).toFixed(2) : currentMoney;
+        // 2. Ürün için hayattan verilecek zamanın hesaplaması
+        // Günlük kazanç = Maaş / 30 gün
+        const dailyWage = salary / 30;
+        // Hayat bedeli (Gün) = Ürün Fiyatı / Günlük Kazanç
+        const lifeCostDays = (itemPrice / dailyWage).toFixed(1);
 
-        const moneyLeftAfterPurchase = currentMoney - itemPrice;
-        let dailyBudgetAfterPurchase =
-          daysLeft > 0
-            ? (moneyLeftAfterPurchase / daysLeft).toFixed(2)
-            : moneyLeftAfterPurchase;
-
-        const resultCard = document.getElementById("result-card");
-        const resultContent = document.getElementById("result-content");
-        resultCard.style.display = "block";
-
-        let budgetText = "";
-        if (moneyLeftAfterPurchase > 0) {
-          budgetText = `Bu hedefi bugün gerçekleştirirsen, maaş gününe kadar günlük bütçen <br><span class="warning" style="font-size: 1.5em;">${dailyBudgetAfterPurchase} TL</span> değerine düşecek.`;
-        } else if (moneyLeftAfterPurchase === 0) {
-          budgetText = `Bu hedefi bugün gerçekleştirirsen, cebinde hiç para kalmayacak!<br> Kalan ${daysLeft} günü <span class="danger" style="font-size: 1.5em;">0 TL</span> ile geçirmek zorundasın.`;
-        } else {
-          budgetText = `DUR! Bu hedef için nakitin yetersiz. Borçlanarak alırsan, günlük bütçen <br><span class="danger" style="font-size: 1.5em;">${dailyBudgetAfterPurchase} TL</span> olacak (Eksidesin!).`;
-        }
-
-        resultContent.innerHTML = `
-                Mevcut durumda harcayabileceğin rahat günlük bütçe:<br> <span class="success" style="font-size: 1.8em;">${dailyBudget} TL</span><br>
-                <hr class="divider">
-                Zorunlu giderler çıktıktan sonra, bu hedef için hayatından <br><span class="highlight" style="font-size: 1.8em;">${lifeCostDays} gün</span><br> boyunca sadece buna çalışman gerekiyor.<br>
-                <hr class="divider">
-                ${budgetText}
+        // Sonuçları ekrana yazdırma
+        const resultDiv = document.getElementById("result");
+        resultDiv.style.display = "block";
+        resultDiv.innerHTML = `
+                Maaş gününe kadar günlük harcayabileceğin bütçe: <span class="highlight">${dailyBudget} TL</span><br><br>
+                Bu ürünü alabilmek için hayatından <span class="highlight">${lifeCostDays} gün</span> boyunca sadece bu ürün için çalışman (zamanını vermen) gerekiyor.
             `;
-
-        // Sonuç ekranına yumuşak bir kaydırma animasyonu
-        resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     </script>
   </body>
